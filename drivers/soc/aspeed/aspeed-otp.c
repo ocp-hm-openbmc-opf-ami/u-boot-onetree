@@ -517,6 +517,7 @@ static int aspeed_otp_ioctl(struct udevice *dev, unsigned long request,
 	case SET_ECC_DISABLE:
 		ret = aspeed_otp_ecc_dis(dev);
 		break;
+#ifdef CONFIG_ARCH_ASPEED
 	case GET_ECC_POLICY:
 		policy = (struct otp_ecc_policy *)buf;
 		if (policy->region >= OTP_REGION_ID_MAX)
@@ -534,6 +535,7 @@ static int aspeed_otp_ioctl(struct udevice *dev, unsigned long request,
 
 		otp->region_ecc_tbl[policy->region].ecc_en = !!policy->ecc_en;
 		break;
+#endif
 	default:
 		break;
 	}

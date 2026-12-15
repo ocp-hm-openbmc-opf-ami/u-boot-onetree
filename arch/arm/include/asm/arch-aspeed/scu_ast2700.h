@@ -69,10 +69,11 @@
 
 /* SoC1 SCU Register */
 #define SCU_IO_HWSTRAP_UFS			BIT(23)
-#define SCU_IO_HWSTRAP_MAC			BIT(17)		/* AST2705 */
+#define SCU_IO_HWSTRAP_RECOVERY_MASK		GENMASK(17, 16)	/* AST2705 */
+#define SCU_IO_HWSTRAP_MAC			0x1		/* AST2705 */
 #define SCU_IO_HWSTRAP_EMMC			BIT(11)
 #define SCU_IO_HWSTRAP_SECBOOT			BIT(5)
-#define SCU_IO_HWSTRAP_RECOVERY			BIT(4)
+#define SCU_IO_HWSTRAP_RECOVERY			BIT(4)		/* AST2705 */
 #define SCU_IO_HWSTRAP_LTPI0_EN			BIT(3)
 #define SCU_IO_HWSTRAP_LTPI1_EN			BIT(1)
 
@@ -101,13 +102,13 @@
 union ast2700_pll_reg {
 	uint32_t w;
 	struct {
-		uint16_t m : 13;		/* bit[12:0]	*/
-		uint8_t n : 6;			/* bit[18:13]	*/
-		uint8_t p : 4;			/* bit[22:19]	*/
-		uint8_t off : 1;		/* bit[23]	*/
-		uint8_t bypass : 1;		/* bit[24]	*/
-		uint8_t reset : 1;		/* bit[25]	*/
-		uint8_t reserved : 6;		/* bit[31:26]	*/
+		uint32_t m : 13;		/* bit[12:0]	*/
+		uint32_t n : 6;			/* bit[18:13]	*/
+		uint32_t p : 4;			/* bit[22:19]	*/
+		uint32_t off : 1;		/* bit[23]	*/
+		uint32_t bypass : 1;		/* bit[24]	*/
+		uint32_t reset : 1;		/* bit[25]	*/
+		uint32_t reserved : 6;		/* bit[31:26]	*/
 	} b;
 };
 
@@ -602,7 +603,7 @@ struct ast2705_scu1 {
 	uint32_t clk_sel2_secure1;	/* 0x2B4 */
 	uint32_t clk_sel2_secure2;	/* 0x2B8 */
 	uint32_t clk_sel2_secure3;	/* 0x2BC */
-	uint32_t rsv_0x2C0[48];		/* 0x2C0 ~ 0x2DC */
+	uint32_t rsv_0x2C0[12];		/* 0x2C0 ~ 0x2EC */
 	uint32_t extrst_sel1;		/* 0x2F0 */
 	uint32_t extrst_sel2;		/* 0x2F4 */
 	uint32_t extrst_sel3;		/* 0x2F8 */
